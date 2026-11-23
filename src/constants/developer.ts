@@ -10,9 +10,9 @@ export interface Developer {
 }
 
 export const DEVELOPER: Developer = {
-  name: 'Olga',
+  name: 'Olha',
   github: 'https://github.com/AlucardYagamiGame',
-  linkedin: 'https://www.linkedin.com/in/olga-shcherbatiuk',
+  linkedin: 'https://www.linkedin.com/in/olha-shcherbatiuk',
   project: 'https://github.com/AlucardYagamiGame/gadgets-catalog',
   teamProject: 'https://github.com/fe-jul26-cherry/product_catalog',
   photo,
