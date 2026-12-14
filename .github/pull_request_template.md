@@ -1,19 +1,20 @@
-## Задача
+## What & Why
 
-Jira: DEV-XXXX
+<!-- 2–4 sentences: which problem this PR solves and why the change is needed. -->
+<!-- AUTO-SUMMARY -->
 
-## Що зроблено
+## How / Key Decisions
 
-## Пояснення для ревʼюера
+<!-- Optional. Explain non-obvious technical choices. Delete this section if the change is simple. -->
 
-## Figma
+## Visuals
 
-## Перевірка
+<!-- Required for UI changes: before/after screenshots or a short video. Otherwise delete this section. -->
 
-- [ ] 320 / 640 / 1200 / 1440 як у макеті
-- [ ] `npm run build` проходить
-- [ ] `npm run lint` і `npm run format:check` без помилок
-- [ ] До 500 рядків змін
-- [ ] Без коментарів у коді
+## Testing / Verification
 
-## Скріншоти
+- [ ] `npm run check` passes
+- [ ] Checked manually in the browser
+- [ ] Vercel preview deployment checked
+
+**Where to look:**
