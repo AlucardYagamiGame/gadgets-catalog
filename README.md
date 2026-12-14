@@ -4,7 +4,7 @@
 
 ![Preview of the catalog in the dark theme](./docs/screenshots/preview1.gif)
 
-![Preview of the catalog in the dark theme](./docs/screenshots/preview2.gif)
+![Second preview of the catalog in the dark theme](./docs/screenshots/preview2.gif)
 
 ## Features
 
@@ -24,19 +24,21 @@
 - **Works with or without a backend.** Supabase (Postgres, Auth, row level security) holds products and per-user data. Without it the app falls back to bundled JSON files.
 - **Atomic component structure.** Atoms, molecules, organisms, templates and pages, with imports allowed only downwards.
 - **Performance work.** Lazy routes, a lazily loaded Supabase client, preloaded route chunks and responsive images with `srcset`.
-- **Typed and checked.** Strict TypeScript, ESLint, Prettier, Husky pre-commit hooks and a GitHub Actions check on every pull request.
+- **Typed and tested.** Strict TypeScript, Vitest unit tests for validation, catalog filters and the cart, ESLint, Prettier, Husky pre-commit hooks and a GitHub Actions check on every pull request.
 
 ## Tech stack
 
-- React 18, TypeScript, Vite
+- React 18, TypeScript, Vite 6
 - React Router 6 (BrowserRouter), Zustand
 - SCSS Modules with shared variables, mixins and theme tokens
 - Swiper for sliders, motion for animations
 - Supabase for the database and authentication
 - Vercel for hosting and serverless functions
-- ESLint, Prettier, Husky, lint-staged, GitHub Actions
+- Vitest, ESLint, Prettier, Husky, lint-staged, GitHub Actions
 
 ## Getting started
+
+You need Node.js 20 or later.
 
 ```bash
 git clone https://github.com/AlucardYagamiGame/gadgets-catalog.git
@@ -48,34 +50,37 @@ npm run dev
 
 The project will open at `http://localhost:5173`.
 
-All environment variables are optional. With an empty `.env` the app uses the bundled JSON data, and the AI assistant and Nova Poshta search do not work. See [Deployment](./docs/DEPLOYMENT.md) for what each variable does.
+All environment variables are optional. With an empty `.env` the app uses the bundled JSON data, and the AI assistant and Nova Poshta search do not work. See [Deployment](./docs/deployment.md) for what each variable does.
 
 ## Scripts
 
-| Command                | What it does                                   |
-| ---------------------- | ---------------------------------------------- |
-| `npm run dev`          | dev server                                     |
-| `npm run build`        | type check and production build                |
-| `npm run preview`      | preview the production build                   |
-| `npm run typecheck`    | type check only                                |
-| `npm run lint`         | ESLint                                         |
-| `npm run format:check` | Prettier check                                 |
-| `npm run check`        | types, ESLint, Prettier and build all together |
-| `npm run fix-style`    | auto-fix ESLint and Prettier issues            |
+| Command                | What it does                                      |
+| ---------------------- | ------------------------------------------------- |
+| `npm run dev`          | dev server                                        |
+| `npm run build`        | type check and production build                   |
+| `npm run preview`      | preview the production build                      |
+| `npm run typecheck`    | type check only                                   |
+| `npm run lint`         | ESLint                                            |
+| `npm run format:check` | Prettier check                                    |
+| `npm run test`         | run unit tests once                               |
+| `npm run test:watch`   | rerun tests on changes                            |
+| `npm run check`        | types, ESLint, Prettier, tests and build together |
+| `npm run fix-style`    | auto-fix ESLint and Prettier issues               |
 
 ## Documentation
 
-- [Architecture](./docs/ARCHITECTURE.md): structure, data flow, state, auth and serverless functions
-- [Deployment](./docs/DEPLOYMENT.md): Vercel, environment variables and Supabase settings
-- [Development](./docs/DEVELOPMENT.md): code conventions, quality checks and automation
+- [Architecture](./docs/architecture.md): structure, data flow, state, auth and serverless functions
+- [Decisions](./docs/decisions.md): log of key technical choices, alternatives and trade-offs
+- [Development](./docs/development.md): code conventions, quality checks and automation
+- [Deployment](./docs/deployment.md): Vercel, environment variables and Supabase settings
 
 ## Roadmap
 
 - [ ] Order history for signed-in users
 - [ ] Password reset and Google sign in
-- [ ] Tests for filters and hooks, and end-to-end tests for checkout
+- [ ] Tests for hooks and components, and end-to-end tests for checkout
 - [ ] Page titles and descriptions per route
-- [ ] A page about the developer
+- [x] A page about the developer
 
 ## Origin
 
