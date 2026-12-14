@@ -1,0 +1,62 @@
+name: Auto-fill PR title and description
+
+on:
+  pull_request:
+    types: [opened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  fill-pr:
+    name: Fill PR
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate title and summary from commits
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const params = { ...context.repo, pull_number: pr.number };
+            const { data: commits } = await github.rest.pulls.listCommits(params);
+            const messages = commits
+              .filter((item) => item.parents.length < 2)
+              .map((item) => item.commit.message.replace(/\r/g, ''));
+
+            const conventional = /^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([^)]+\))?!?: .+/;
+            let title = pr.title;
+
+            if (!conventional.test(title)) {
+              const subject = messages
+                .map((message) => message.split('\n')[0])
+                .find((line) => conventional.test(line));
+              const branch = pr.head.ref.match(/^(feat|feature|fix|docs|refactor|chore|test)\/(.+)$/);
+
+              if (subject) {
+                title = subject;
+              } else if (branch) {
+                const type = branch[1] === 'feature' ? 'feat' : branch[1];
+                title = `${type}: ${branch[2].replace(/[-_]+/g, ' ')}`;
+              }
+            }
+
+            const summary = messages
+              .map((message) =>
+                message
+                  .split('\n')
+                  .slice(1)
+                  .filter((line) => !line.startsWith('Co-Authored-By:'))
+                  .join('\n')
+                  .trim(),
+              )
+              .filter(Boolean)
+              .join('\n\n');
+
+            const original = pr.body || '';
+            const body = summary
+              ? original.replace('<!-- AUTO-SUMMARY -->', () => summary)
+              : original;
+
+            if (title !== pr.title || body !== original) {
+              await github.rest.pulls.update({ ...params, title, body });
+            }
